@@ -1,0 +1,14 @@
+# Dashboard GASPOLL (DATA DUMMY) untuk Render (juga bisa Hugging Face Spaces / Docker lokal)
+# Python 3.13 = versi Python saat model dilatih di Google Colab.
+FROM python:3.13-slim
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+RUN useradd -m -u 1000 user
+USER user
+ENV PATH="/home/user/.local/bin:$PATH" PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY --chown=user requirements.txt .
+RUN pip install --no-cache-dir --user -r requirements.txt
+COPY --chown=user . .
+EXPOSE 7860
+# PORT diisi otomatis oleh Render; Hugging Face memakai 7860
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-7860}"]

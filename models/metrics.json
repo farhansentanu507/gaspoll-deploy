@@ -1,0 +1,538 @@
+{
+ "data_dummy": true,
+ "dibuat": "11 Des 2026 18:27 WIB",
+ "model_terpilih": "XGBoost",
+ "ambang": 0.394,
+ "fitur_num": [
+  "umur_tunggakan_hari",
+  "log_nominal",
+  "rasio_bayar_historis",
+  "jumlah_tunggakan_sebelumnya",
+  "pernah_lunas_setelah_ditagih",
+  "punya_akun_digital",
+  "usia_kendaraan_tahun",
+  "belum_balik_nama",
+  "samsat_keliling_tersedia",
+  "kontak_valid",
+  "alamat_valid",
+  "kontak_sebelumnya",
+  "kontak_le_30_hari",
+  "program_pemutihan",
+  "jumlah_kendaraan_dimiliki"
+ ],
+ "fitur_kat": [
+  "kantor_wilayah",
+  "riwayat_bayar",
+  "jenis_kendaraan",
+  "tipe_daerah",
+  "status_kepemilikan",
+  "jenis_tindakan",
+  "kanal_bayar_terakhir"
+ ],
+ "target": "bayar_30hari",
+ "n_latih": 238755,
+ "n_uji": 59689,
+ "positif_uji": 0.1093,
+ "cv": {
+  "Regresi Logistik": {
+   "mean": 0.8365,
+   "std": 0.0022,
+   "params": {
+    "C": 0.1
+   }
+  },
+  "XGBoost": {
+   "mean": 0.8919,
+   "std": 0.0031,
+   "params": {
+    "learning_rate": 0.1,
+    "max_depth": 5
+   }
+  }
+ },
+ "tabel": [
+  {
+   "model": "Baseline (kelas mayoritas)",
+   "cv_mean": null,
+   "cv_std": null,
+   "pr_auc": 0.1093,
+   "roc_auc": 0.5,
+   "ambang": 0.5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  {
+   "model": "Regresi Logistik",
+   "cv_mean": 0.8365,
+   "cv_std": 0.0022,
+   "pr_auc": 0.833,
+   "roc_auc": 0.9754,
+   "ambang": 0.38,
+   "precision": 0.7348,
+   "recall": 0.7826,
+   "f1": 0.7579
+  },
+  {
+   "model": "XGBoost",
+   "cv_mean": 0.8919,
+   "cv_std": 0.0031,
+   "pr_auc": 0.8892,
+   "roc_auc": 0.9841,
+   "ambang": 0.394,
+   "precision": 0.7759,
+   "recall": 0.8318,
+   "f1": 0.8029
+  }
+ ],
+ "mentah_vs_bersih": [
+  {
+   "model": "Baseline (prior)",
+   "data latih": "MENTAH",
+   "PR-AUC": 0.1093,
+   "ROC-AUC": 0.5
+  },
+  {
+   "model": "Baseline (prior)",
+   "data latih": "BERSIH",
+   "PR-AUC": 0.1093,
+   "ROC-AUC": 0.5
+  },
+  {
+   "model": "Regresi Logistik",
+   "data latih": "MENTAH",
+   "PR-AUC": 0.766,
+   "ROC-AUC": 0.959
+  },
+  {
+   "model": "Regresi Logistik",
+   "data latih": "BERSIH",
+   "PR-AUC": 0.833,
+   "ROC-AUC": 0.9754
+  },
+  {
+   "model": "XGBoost",
+   "data latih": "MENTAH",
+   "PR-AUC": 0.8583,
+   "ROC-AUC": 0.9789
+  },
+  {
+   "model": "XGBoost",
+   "data latih": "BERSIH",
+   "PR-AUC": 0.8841,
+   "ROC-AUC": 0.9833
+  }
+ ],
+ "pr_curve": [
+  [
+   1.0,
+   0.1093
+  ],
+  [
+   1.0,
+   0.1121
+  ],
+  [
+   1.0,
+   0.1152
+  ],
+  [
+   1.0,
+   0.1184
+  ],
+  [
+   1.0,
+   0.1218
+  ],
+  [
+   1.0,
+   0.1253
+  ],
+  [
+   1.0,
+   0.1291
+  ],
+  [
+   1.0,
+   0.1332
+  ],
+  [
+   1.0,
+   0.1375
+  ],
+  [
+   1.0,
+   0.1421
+  ],
+  [
+   1.0,
+   0.147
+  ],
+  [
+   1.0,
+   0.1522
+  ],
+  [
+   1.0,
+   0.1579
+  ],
+  [
+   1.0,
+   0.164
+  ],
+  [
+   1.0,
+   0.1705
+  ],
+  [
+   1.0,
+   0.1777
+  ],
+  [
+   1.0,
+   0.1854
+  ],
+  [
+   1.0,
+   0.1939
+  ],
+  [
+   1.0,
+   0.2031
+  ],
+  [
+   1.0,
+   0.2133
+  ],
+  [
+   1.0,
+   0.2246
+  ],
+  [
+   1.0,
+   0.2371
+  ],
+  [
+   1.0,
+   0.251
+  ],
+  [
+   0.9998,
+   0.2667
+  ],
+  [
+   0.9998,
+   0.2845
+  ],
+  [
+   0.9997,
+   0.3047
+  ],
+  [
+   0.9994,
+   0.328
+  ],
+  [
+   0.9989,
+   0.3552
+  ],
+  [
+   0.9979,
+   0.3871
+  ],
+  [
+   0.9951,
+   0.4246
+  ],
+  [
+   0.9902,
+   0.4695
+  ],
+  [
+   0.9813,
+   0.5233
+  ],
+  [
+   0.9609,
+   0.5855
+  ],
+  [
+   0.9266,
+   0.6586
+  ],
+  [
+   0.8658,
+   0.7385
+  ],
+  [
+   0.7705,
+   0.8211
+  ],
+  [
+   0.6299,
+   0.8946
+  ],
+  [
+   0.4491,
+   0.9569
+  ],
+  [
+   0.2314,
+   0.9863
+  ],
+  [
+   0.0,
+   1.0
+  ]
+ ],
+ "kalibrasi": [
+  {
+   "bin": "(-0.001, 0.05]",
+   "pred": 0.0034,
+   "obs": 0.0016,
+   "n": 46388
+  },
+  {
+   "bin": "(0.05, 0.1]",
+   "pred": 0.0718,
+   "obs": 0.0601,
+   "n": 2062
+  },
+  {
+   "bin": "(0.1, 0.2]",
+   "pred": 0.1464,
+   "obs": 0.1354,
+   "n": 2031
+  },
+  {
+   "bin": "(0.2, 0.4]",
+   "pred": 0.2939,
+   "obs": 0.285,
+   "n": 2302
+  },
+  {
+   "bin": "(0.4, 0.6]",
+   "pred": 0.4974,
+   "obs": 0.5158,
+   "n": 1710
+  },
+  {
+   "bin": "(0.6, 0.8]",
+   "pred": 0.703,
+   "obs": 0.7185,
+   "n": 1748
+  },
+  {
+   "bin": "(0.8, 1.0]",
+   "pred": 0.9226,
+   "obs": 0.9434,
+   "n": 3448
+  }
+ ],
+ "confusion": [
+  [
+   51603,
+   1564
+  ],
+  [
+   1097,
+   5425
+  ]
+ ],
+ "importance": {
+  "jenis_tindakan": 0.3319,
+  "umur_tunggakan_hari": 0.249,
+  "rasio_bayar_historis": 0.2176,
+  "riwayat_bayar": 0.1376,
+  "kontak_valid": 0.1316,
+  "program_pemutihan": 0.0903,
+  "belum_balik_nama": 0.086,
+  "alamat_valid": 0.0814,
+  "kontak_sebelumnya": 0.0596,
+  "punya_akun_digital": 0.0498,
+  "samsat_keliling_tersedia": 0.0469,
+  "log_nominal": 0.0451,
+  "pernah_lunas_setelah_ditagih": 0.0431,
+  "tipe_daerah": 0.0293,
+  "kantor_wilayah": 0.0229,
+  "usia_kendaraan_tahun": 0.0179,
+  "status_kepemilikan": 0.0166,
+  "jenis_kendaraan": 0.0153,
+  "kontak_le_30_hari": 0.0071,
+  "jumlah_tunggakan_sebelumnya": 0.0048,
+  "jumlah_kendaraan_dimiliki": 0.0003,
+  "kanal_bayar_terakhir": 0.0
+ },
+ "recovery": {
+  "k": [
+   0,
+   298,
+   597,
+   1492,
+   2984,
+   4477,
+   5969,
+   7461,
+   8953,
+   11938,
+   14922,
+   17907,
+   23876,
+   29844,
+   44767,
+   59689
+  ],
+  "persen_k": [
+   0,
+   0.5,
+   1,
+   2.5,
+   5,
+   7.5,
+   10,
+   12.5,
+   15,
+   20,
+   25,
+   30,
+   40,
+   50,
+   75,
+   100
+  ],
+  "model": [
+   0.0,
+   13.76,
+   22.27,
+   42.9,
+   63.27,
+   73.93,
+   82.26,
+   88.65,
+   93.46,
+   97.93,
+   99.47,
+   99.88,
+   99.98,
+   100.0,
+   100.0,
+   100.0
+  ],
+  "nominal": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.31,
+   1.68,
+   5.99,
+   12.84,
+   26.12,
+   28.34,
+   32.16,
+   59.39,
+   65.55,
+   80.32,
+   100.0
+  ],
+  "acak": [
+   0.0,
+   0.81,
+   1.31,
+   2.93,
+   4.86,
+   7.05,
+   9.92,
+   12.12,
+   14.95,
+   20.47,
+   25.17,
+   30.1,
+   40.73,
+   50.71,
+   75.85,
+   100.0
+  ]
+ },
+ "kalibrasi_rupiah": 1.0095,
+ "koefisien_lr": {
+  "jenis_tindakan_SMS/WA": -3.0461,
+  "umur_tunggakan_hari": -2.9887,
+  "rasio_bayar_historis": 2.9734,
+  "riwayat_bayar_Belum Ada Riwayat": -2.0239,
+  "status_kepemilikan_Perorangan": -1.9221,
+  "jenis_tindakan_Kunjungan Petugas": 1.8435,
+  "tipe_daerah_Perdesaan": -1.6457,
+  "jenis_kendaraan_F": -1.3835,
+  "jenis_tindakan_Telepon": -1.3415,
+  "pernah_lunas_setelah_ditagih": 1.2444,
+  "jenis_kendaraan_EU": -1.2338,
+  "jumlah_tunggakan_sebelumnya": -1.1359,
+  "belum_balik_nama": -1.0902,
+  "jenis_kendaraan_DU": -1.0777,
+  "kantor_wilayah_Kantor Wilayah Sulawesi Selatan": -1.0645,
+  "kontak_valid": 1.0267,
+  "kantor_wilayah_Kantor Wilayah Nusa Tenggara Timur": -1.0048,
+  "kontak_sebelumnya": -0.9732,
+  "kantor_wilayah_Kantor Wilayah Papua": -0.9661,
+  "kantor_wilayah_Kantor Wilayah Sumatera Utara": -0.9505,
+  "kantor_wilayah_Kantor Wilayah Maluku": -0.8705,
+  "program_pemutihan": 0.8639,
+  "kantor_wilayah_Kantor Wilayah DKI Jakarta": 0.8371,
+  "tipe_daerah_Pinggiran": -0.8211,
+  "kantor_wilayah_Kantor Wilayah DI Yogyakarta": 0.8141,
+  "kantor_wilayah_Kantor Wilayah Sulawesi Tenggara": -0.774,
+  "kantor_wilayah_Kantor Wilayah Jawa Tengah": 0.7547,
+  "samsat_keliling_tersedia": 0.751,
+  "kantor_wilayah_Kantor Wilayah Bali": 0.7095,
+  "punya_akun_digital": 0.6945,
+  "kanal_bayar_terakhir_Gerai Mitra": -0.673,
+  "jenis_kendaraan_DP": 0.6629,
+  "jenis_kendaraan_C2": 0.6424,
+  "kanal_bayar_terakhir_Samsat Keliling": -0.6405,
+  "status_kepemilikan_Badan Usaha": -0.622,
+  "kanal_bayar_terakhir_e-Samsat": -0.621,
+  "log_nominal": -0.6132,
+  "kanal_bayar_terakhir_Loket Samsat": -0.6097,
+  "alamat_valid": 0.5966,
+  "usia_kendaraan_tahun": -0.4981,
+  "kantor_wilayah_Kantor Wilayah Bengkulu": -0.4968,
+  "kantor_wilayah_Kantor Wilayah Jawa Barat": 0.4929,
+  "kantor_wilayah_Kantor Wilayah Sulawesi Tengah": -0.4919,
+  "kantor_wilayah_Kantor Wilayah Kalimantan Timur": 0.485,
+  "kantor_wilayah_Kantor Wilayah Nusa Tenggara Barat": -0.4803,
+  "kantor_wilayah_Kantor Wilayah Lampung": -0.4438,
+  "riwayat_bayar_Sering Menunggak": -0.4427,
+  "kantor_wilayah_Kantor Wilayah Sumatera Barat": 0.4158,
+  "kantor_wilayah_Kantor Wilayah Aceh": -0.3881,
+  "kantor_wilayah_Kantor Wilayah Bangka Belitung": 0.3566,
+  "jenis_kendaraan_C1": 0.3506,
+  "jenis_kendaraan_B": -0.3325,
+  "kantor_wilayah_Kantor Wilayah Kepulauan Riau": 0.3066,
+  "kontak_le_30_hari": 0.2994,
+  "kantor_wilayah_Kantor Wilayah Kalimantan Tengah": -0.2298,
+  "kantor_wilayah_Kantor Wilayah Kalimantan Selatan": 0.2241,
+  "kantor_wilayah_Kantor Wilayah Sumatera Selatan": -0.2101,
+  "kantor_wilayah_Kantor Wilayah Banten": 0.198,
+  "kantor_wilayah_Kantor Wilayah Sulawesi Utara": 0.1813,
+  "jenis_kendaraan_EP": -0.1724,
+  "riwayat_bayar_Kadang Terlambat": -0.1345,
+  "kantor_wilayah_Kantor Wilayah Jawa Timur": 0.1284,
+  "kantor_wilayah_Kantor Wilayah Kalimantan Barat": -0.1169,
+  "kantor_wilayah_Kantor Wilayah Riau": 0.0984,
+  "tipe_daerah_Perkotaan": -0.0773,
+  "kantor_wilayah_Kantor Wilayah Jambi": -0.0586,
+  "riwayat_bayar_Lancar": 0.057,
+  "jumlah_kendaraan_dimiliki": 0.0187
+ },
+ "lingkungan": "Google Colab",
+ "versi": {
+  "python": "3.13.18",
+  "scikit-learn": "1.6.1",
+  "xgboost": "3.4.1",
+  "pandas": "2.2.3",
+  "numpy": "2.4.6",
+  "joblib": "1.6.0"
+ }
+}
